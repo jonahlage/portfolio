@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jonah Lage, software developer building full-stack apps with .NET, TypeScript and Python.">
+    <meta name="description" content="Jonah Lage, software developer building web apps, APIs and Windows desktop software with .NET, TypeScript and Python.">
     <title>Jonah Lage | Software Developer</title>
     <link rel="canonical" href="https://jonahlage.github.io/portfolio/">
     <meta property="og:title" content="Jonah Lage | Software Developer">
-    <meta property="og:description" content="Jonah Lage, software developer building full-stack apps with .NET, TypeScript and Python.">
+    <meta property="og:description" content="Jonah Lage, software developer building web apps, APIs and Windows desktop software with .NET, TypeScript and Python.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jonahlage.github.io/portfolio/">
     <meta name="twitter:card" content="summary">
@@ -41,7 +41,7 @@
         <div class="hero-content">
             <h1 class="glitch" data-text="JONAH LAGE">JONAH LAGE</h1>
             <p class="hero-subtitle fade-in">Software Developer</p>
-            <p class="hero-description fade-in-delay">I build full-stack web apps with .NET, TypeScript and Python.</p>
+            <p class="hero-description fade-in-delay">I build web apps, APIs and Windows desktop software with .NET, TypeScript and Python.</p>
             <a href="#projects" class="cta-button">
                 <span>View My Work</span>
                 <div class="button-glow"></div>
@@ -60,29 +60,40 @@
             <h2 class="section-title" data-aos="fade-up">About Me</h2>
             <div class="about-content" data-aos="fade-up" data-aos-delay="100">
                 <div class="about-text">
-                    <p>I'm a software developer who builds full-stack web apps, mostly with .NET, TypeScript and Python. I previously spent 9 months as a software developer intern at a tech startup.</p>
-                    <p>I work across the stack: REST APIs in .NET 8, typed frontends in TypeScript, and security details like password hashing, passkeys and rate limiting.</p>
+                    <p>I'm a software developer who builds web apps, APIs and Windows desktop software, mostly in C#/.NET, TypeScript and Python. I previously spent 9 months as a software developer intern at a tech startup.</p>
+                    <p>I take projects from an empty repo to a live demo: .NET and Python back ends with automated tests, React, Next.js and Angular front ends, and hosting on Railway, Vercel and GitHub Pages. I pay attention to the details that keep apps safe, like password hashing, upload limits and rate limiting.</p>
                     <div class="skills-grid">
                         <div class="skill-card">
                             <div class="skill-icon">💻</div>
-                            <h3>Backend</h3>
-                            <p>.NET 8 REST APIs, Python, and SQLite</p>
+                            <h3>Backend &amp; APIs</h3>
+                            <p>.NET 8 and C# REST APIs, plus Python and Node.js (Express) services</p>
                         </div>
                         <div class="skill-card">
                             <div class="skill-icon">🖥️</div>
-                            <h3>Frontend</h3>
-                            <p>TypeScript, Next.js, Vite, and Tailwind</p>
+                            <h3>Web interfaces</h3>
+                            <p>TypeScript with React, Next.js, Angular and Vite, styled with Tailwind; 3D scenes with three.js</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🎲</div>
-                            <h3>3D &amp; Graphics</h3>
-                            <p>three.js scenes and ImageSharp image processing</p>
+                            <div class="skill-icon">🪟</div>
+                            <h3>Desktop apps</h3>
+                            <p>Windows apps in C# and WPF with a local SQLite database</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🗄️</div>
+                            <h3>Data</h3>
+                            <p>SQLite and MySQL databases behind APIs and desktop apps</p>
                         </div>
                         <div class="skill-card">
                             <div class="skill-icon">🔒</div>
                             <h3>Security</h3>
-                            <p>bcrypt hashing, passkeys, session auth, and rate limits</p>
+                            <p>bcrypt password hashing, passkeys, encrypted stored keys, rate limits and upload limits</p>
                         </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🚀</div>
+                            <h3>Testing &amp; hosting</h3>
+                            <p>Automated tests, GitHub Actions CI, and hosting on Railway, Vercel and GitHub Pages</p>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -257,6 +268,42 @@
                         <p>Stay tuned for more projects.</p>
                     </div>
                 </div>
+            </div>
+
+            <!-- Other projects: private or early-stage work, listed with honest status -->
+            <div class="other-projects" data-aos="fade-up">
+                <h3 class="other-projects-title">Other projects</h3>
+                <ul class="other-projects-list">
+                    <li class="other-project">
+                        <div class="other-project-head">
+                            <h4>Stashed</h4>
+                            <span class="status-badge status-in-progress">In progress</span>
+                        </div>
+                        <p>A Windows password manager built with C# and WPF: sign in, organize logins in folders, and generate passwords. Early prototype; encrypting the vault is planned next.</p>
+                        <div class="project-tags">
+                            <span class="tag">C#</span>
+                            <span class="tag">WPF</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">Windows</span>
+                        </div>
+                        <span class="project-link disabled other-project-repo">Private repo</span>
+                    </li>
+                    <li class="other-project">
+                        <div class="other-project-head">
+                            <h4>MicroBros</h4>
+                            <span class="status-badge status-paused">Paused</span>
+                        </div>
+                        <p>A microgreens product catalog: a TypeScript and Express API with Angular and React admin screens to add, edit and delete products. Runs locally; work is paused.</p>
+                        <div class="project-tags">
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Express</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">React</span>
+                        </div>
+                        <span class="project-link disabled other-project-repo">Private repo</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>

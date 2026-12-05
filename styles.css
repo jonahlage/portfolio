@@ -900,6 +900,83 @@ section {
     color: var(--text-secondary);
 }
 
+/* Other projects: compact list for private or early-stage work */
+.other-projects {
+    margin-top: 4rem;
+}
+
+.other-projects-title {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.other-projects-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+    gap: 2rem;
+}
+
+.other-project {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+}
+
+.other-project:hover {
+    border-color: var(--primary-purple);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+}
+
+.other-project-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.other-project-head h4 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.status-badge {
+    padding: 0.2rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.status-in-progress {
+    border-color: var(--primary-purple);
+    color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.15);
+}
+
+.other-project p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.other-project .project-tags {
+    margin-bottom: 1rem;
+}
+
+.other-project-repo {
+    display: inline-block;
+}
+
 /* Animations */
 [data-aos] {
     opacity: 0;
