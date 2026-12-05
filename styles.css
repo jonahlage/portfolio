@@ -64,6 +64,30 @@ body.cursor-hover .cursor-follower {
     opacity: 1;
 }
 
+/*
+ * body { cursor: none } is not enough: user-agent styles set cursor: pointer
+ * on links, and several author rules set pointer / not-allowed on card
+ * buttons. Those native cursors show on top of the custom cursor.
+ * Hide the system cursor on every element while the custom cursor is active.
+ * Existing gates stay in place: viewport <=768px, prefers-reduced-motion,
+ * and html.no-custom-cursor (touch devices, set in script.js).
+ */
+@media (min-width: 769px) {
+    @media (prefers-reduced-motion: no-preference) {
+        html:not(.no-custom-cursor),
+        html:not(.no-custom-cursor) *,
+        html:not(.no-custom-cursor) *::before,
+        html:not(.no-custom-cursor) *::after {
+            cursor: none !important;
+        }
+    }
+}
+
+html.no-custom-cursor,
+html.no-custom-cursor body {
+    cursor: auto;
+}
+
 /* Navigation */
 .navbar {
     position: fixed;

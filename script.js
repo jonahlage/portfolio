@@ -27,17 +27,40 @@ function animateFollower() {
 
 animateFollower();
 
-// Cursor hover effects
-const hoverElements = document.querySelectorAll('a, button, .project-card, .skill-card');
+// Cursor hover effects.
+// Event delegation covers elements added later and controls that are not
+// links or buttons (progress track, disabled "Private repo" label).
+const cursorHoverSelector = [
+    'a',
+    'button',
+    'label',
+    'summary',
+    'select',
+    'input',
+    'textarea',
+    'video',
+    '[role="button"]',
+    '[role="progressbar"]',
+    '.project-card',
+    '.skill-card',
+    '.project-link',
+    '.mini-progress-track'
+].join(', ');
 
-hoverElements.forEach(element => {
-    element.addEventListener('mouseenter', () => {
+document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(cursorHoverSelector)) {
         document.body.classList.add('cursor-hover');
-    });
-    
-    element.addEventListener('mouseleave', () => {
+    }
+});
+
+document.addEventListener('mouseout', (e) => {
+    const left = e.target.closest(cursorHoverSelector);
+    const entered = e.relatedTarget && e.relatedTarget.closest
+        ? e.relatedTarget.closest(cursorHoverSelector)
+        : null;
+    if (left && !entered) {
         document.body.classList.remove('cursor-hover');
-    });
+    }
 });
 
 // Navbar scroll effect
@@ -155,8 +178,10 @@ document.addEventListener('mousedown', () => {
     document.body.classList.remove('keyboard-nav');
 });
 
-// Disable cursor on touch devices
+// Disable the custom cursor on touch devices and restore the system cursor
+// (including on wide viewports where the max-width: 768px CSS gate does not apply).
 if ('ontouchstart' in window) {
+    document.documentElement.classList.add('no-custom-cursor');
     cursor.style.display = 'none';
     cursorFollower.style.display = 'none';
 }
