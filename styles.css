@@ -516,7 +516,8 @@ section {
 }
 
 /* TwiLight Video */
-.twilight-video {
+.twilight-video,
+.project-video {
     position: absolute;
     top: 0;
     left: 0;
