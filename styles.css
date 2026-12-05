@@ -587,6 +587,20 @@ section {
     opacity: 0.6;
 }
 
+/* TwiLight: three overlay links fit in the 250px image and stay tappable on touch */
+.twilight-card .project-links {
+    gap: 0.6rem;
+}
+.twilight-card .project-link {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.9rem;
+}
+@media (hover: none) {
+    .twilight-card .project-overlay {
+        opacity: 1;
+    }
+}
+
 .coming-soon-badge {
     padding: 1rem 2rem;
     background: var(--primary-purple);
