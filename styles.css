@@ -477,8 +477,20 @@ section {
 }
 
 .skill-icon {
-    font-size: 3rem;
+    width: 44px;
+    height: 44px;
     margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.skill-icon svg {
+    display: block;
 }
 
 .skill-card h3 {

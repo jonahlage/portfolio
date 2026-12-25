@@ -10,7 +10,12 @@
     <meta property="og:description" content="Jonah Lage, software developer building web apps, APIs and Windows desktop software with .NET, TypeScript and Python.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jonahlage.github.io/portfolio/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://jonahlage.github.io/portfolio/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jonah Lage — Software Developer building web apps, APIs and Windows desktop software with .NET, TypeScript and Python">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jonahlage.github.io/portfolio/images/og-image.png">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -67,32 +72,32 @@
                     <p>I take projects from an empty repo to a live demo: .NET and Python back ends with automated tests, React, Next.js and Angular front ends, and hosting on Railway, Vercel and GitHub Pages. I pay attention to the details that keep apps safe, like password hashing, upload limits and rate limiting.</p>
                     <div class="skills-grid">
                         <div class="skill-card">
-                            <div class="skill-icon">💻</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
                             <h3>Backend &amp; APIs</h3>
                             <p>.NET and C# REST APIs, plus Python and Node.js (Express) services</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🖥️</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
                             <h3>Web interfaces</h3>
                             <p>TypeScript with React, Next.js, Angular and Vite, styled with Tailwind; 3D scenes with three.js</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🪟</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="6.5" x2="8.01" y2="6.5"/><line x1="11" y1="6.5" x2="11.01" y2="6.5"/></svg></div>
                             <h3>Desktop apps</h3>
                             <p>Windows apps in C# and WPF with a local SQLite database</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🗄️</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
                             <h3>Data</h3>
                             <p>SQLite and MySQL databases behind APIs and desktop apps</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🔒</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
                             <h3>Security</h3>
                             <p>bcrypt password hashing, passkeys, encrypted stored keys, rate limits and upload limits</p>
                         </div>
                         <div class="skill-card">
-                            <div class="skill-icon">🚀</div>
+                            <div class="skill-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V7"/><path d="m8.5 10.5 3.5-3.5 3.5 3.5"/><path d="M6 16.5A4 4 0 0 1 7.2 9a5 5 0 0 1 9.6 1.4A3.5 3.5 0 0 1 18 17H6.5"/></svg></div>
                             <h3>Testing &amp; hosting</h3>
                             <p>Automated tests, GitHub Actions CI, and hosting on Railway, Vercel and GitHub Pages</p>
                         </div>
@@ -114,7 +119,7 @@
                         <!-- Promo video replaces the gradient background -->
                         <video
                             class="twilight-video"
-                            src="twilight_final.mp4"
+                            poster="images/twilight-poster.webp"
                             width="1280"
                             height="720"
                             muted
@@ -122,7 +127,10 @@
                             playsinline
                             preload="metadata"
                             aria-label="TwiLight Smart Home promo video"
-                        ></video>
+                        >
+                            <source src="videos/twilight.webm" type="video/webm">
+                            <source src="videos/twilight.mp4" type="video/mp4">
+                        </video>
 
                         <!-- Semi-transparent overlay with links (visible on hover) -->
                         <div class="project-overlay">
