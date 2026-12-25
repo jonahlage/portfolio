@@ -650,15 +650,6 @@ section {
     -webkit-backdrop-filter: blur(4px);
 }
 
-.coming-soon-badge {
-    padding: 1rem 2rem;
-    background: var(--primary-purple);
-    color: var(--text-primary);
-    border-radius: 25px;
-    font-weight: 600;
-    font-size: 1.2rem;
-}
-
 /* Audio Toggle Button */
 .audio-toggle-btn {
     position: absolute;
@@ -851,9 +842,6 @@ section {
 
 .project-type {
     display: inline-block;
-    padding: 0.5rem 1rem;
-    background: var(--border-color);
-    border-radius: 20px;
     font-size: 0.85rem;
     color: var(--text-secondary);
 }
@@ -1005,4 +993,11 @@ section {
     .cursor-follower {
         display: none !important;
     }
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 3px;
 }
