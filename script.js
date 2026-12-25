@@ -7,25 +7,64 @@ let mouseY = 0;
 let followerX = 0;
 let followerY = 0;
 
+let rafId = null;
+
+function followerIsSettled() {
+    return Math.abs(mouseX - followerX) <= 0.25 && Math.abs(mouseY - followerY) <= 0.25;
+}
+
+function startFollowerLoop() {
+    if (rafId === null && !document.hidden) {
+        rafId = requestAnimationFrame(animateFollower);
+    }
+}
+
 document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
     
     cursor.style.left = mouseX + 'px';
     cursor.style.top = mouseY + 'px';
+
+    if (rafId === null) {
+        startFollowerLoop();
+    }
 });
 
 function animateFollower() {
+    if (document.hidden) {
+        rafId = null;
+        return;
+    }
+
     followerX += (mouseX - followerX) * 0.1;
     followerY += (mouseY - followerY) * 0.1;
-    
+
+    if (followerIsSettled()) {
+        followerX = mouseX;
+        followerY = mouseY;
+        cursorFollower.style.left = followerX + 'px';
+        cursorFollower.style.top = followerY + 'px';
+        rafId = null;
+        return;
+    }
+
     cursorFollower.style.left = followerX + 'px';
     cursorFollower.style.top = followerY + 'px';
-    
-    requestAnimationFrame(animateFollower);
+    rafId = requestAnimationFrame(animateFollower);
 }
 
-animateFollower();
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    } else if (!followerIsSettled()) {
+        startFollowerLoop();
+    }
+});
 
 // Cursor hover effects.
 // Event delegation covers elements added later and controls that are not
@@ -63,16 +102,34 @@ document.addEventListener('mouseout', (e) => {
     }
 });
 
-// Navbar scroll effect
+// Navbar scroll effect + hero orb parallax (one passive, rAF-throttled listener)
 const navbar = document.querySelector('.navbar');
+const gradientOrbs = document.querySelectorAll('.gradient-orb');
+let scrollTicking = false;
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
+function updateOnScroll() {
+    const scrolled = window.scrollY;
+
+    if (scrolled > 100) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
-});
+
+    gradientOrbs.forEach((orb, index) => {
+        const speed = 0.5 + (index * 0.2);
+        orb.style.transform = `translateY(${scrolled * speed}px)`;
+    });
+
+    scrollTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateOnScroll);
+    }
+}, { passive: true });
 
 // Smooth scroll for navigation links
 const navLinks = document.querySelectorAll('.nav-link');
@@ -112,22 +169,10 @@ animatedElements.forEach(element => {
     observer.observe(element);
 });
 
-// Parallax effect for gradient orbs
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const orbs = document.querySelectorAll('.gradient-orb');
-    
-    orbs.forEach((orb, index) => {
-        const speed = 0.5 + (index * 0.2);
-        orb.style.transform = `translateY(${scrolled * speed}px)`;
-    });
-});
-
 // Add security headers via meta tags (media-src 'self' added for video playback)
 const securityHeaders = [
     { httpEquiv: 'Content-Security-Policy', content: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self';" },
     { httpEquiv: 'X-Content-Type-Options', content: 'nosniff' },
-    { httpEquiv: 'X-Frame-Options', content: 'DENY' },
     { httpEquiv: 'Referrer-Policy', content: 'strict-origin-when-cross-origin' }
 ];
 
@@ -185,6 +230,44 @@ if ('ontouchstart' in window) {
     cursor.style.display = 'none';
     cursorFollower.style.display = 'none';
 }
+
+
+// Pause off-screen project videos (Image Converter, Quoin) until they are visible.
+(function initProjectVideoPlayback() {
+    const projectVideos = document.querySelectorAll('.project-video');
+    if (!projectVideos.length) return;
+
+    const visibleProjectVideos = new Set();
+
+    function syncProjectVideo(video) {
+        if (visibleProjectVideos.has(video) && !document.hidden) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    }
+
+    const projectVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                visibleProjectVideos.add(entry.target);
+            } else {
+                visibleProjectVideos.delete(entry.target);
+            }
+            syncProjectVideo(entry.target);
+        });
+    }, { threshold: 0.1 });
+
+    projectVideos.forEach((video) => projectVideoObserver.observe(video));
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            projectVideos.forEach((video) => video.pause());
+        } else {
+            projectVideos.forEach(syncProjectVideo);
+        }
+    });
+})();
 
 // ──────────────────────────────────────────────────────────────────
 // TwiLight Card: Video hover autoplay + Mini Audio Player

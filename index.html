@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Jonah Lage, software developer building web apps, APIs and Windows desktop software with .NET, TypeScript and Python.">
     <title>Jonah Lage | Software Developer</title>
     <link rel="canonical" href="https://jonahlage.github.io/portfolio/">
@@ -199,7 +201,6 @@
                             width="1280"
                             height="640"
                             muted
-                            autoplay
                             loop
                             playsinline
                             preload="metadata"
@@ -238,6 +239,8 @@
                         <img
                             class="project-thumb"
                             src="images/project-build.webp"
+                            loading="lazy"
+                            decoding="async"
                             width="1400"
                             height="1000"
                             alt="Project Build logo and wordmark beside a framed screenshot of the Austin contractor marketplace demo"
@@ -274,7 +277,6 @@
                             width="1280"
                             height="720"
                             muted
-                            autoplay
                             loop
                             playsinline
                             preload="metadata"

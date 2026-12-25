@@ -630,12 +630,6 @@ section {
     transform: scale(1.05);
 }
 
-.project-link.disabled {
-    background: var(--border-color);
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
 /* Show overlay actions on touch so every card's buttons stay tappable. */
 @media (hover: none) {
     .project-card .project-overlay {
